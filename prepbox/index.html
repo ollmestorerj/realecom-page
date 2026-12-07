@@ -128,6 +128,30 @@ section.block{padding:96px 0}
 @media (max-width:980px){.pick{grid-template-columns:1fr;padding:28px}}
 @media (max-width:640px){.pick-grid{grid-template-columns:1fr}}
 
+
+/* form modal */
+.modal{position:fixed;inset:0;z-index:50;display:none;align-items:flex-start;justify-content:center;background:rgba(17,17,17,.6);padding:24px 16px;overflow-y:auto}
+.modal.open{display:flex}
+.mbox{background:#fff;border-radius:24px;width:100%;max-width:560px;padding:32px;position:relative;margin:auto}
+.mbox h2{font-size:28px;margin-bottom:6px}
+.mbox .sub{color:var(--ink-2);font-size:16px;margin-bottom:22px}
+.mclose{position:absolute;top:14px;right:14px;width:44px;height:44px;border-radius:50%;border:0;background:#F1F1EC;font-size:22px;cursor:pointer;color:var(--ink)}
+.fld{margin-bottom:20px;border:0;padding:0}
+.fld>label,.fld legend{display:block;font-weight:600;font-size:15px;margin-bottom:8px;padding:0}
+.fld input[type=text],.fld input[type=tel]{width:100%;min-height:48px;border:1.5px solid #D9D8D0;border-radius:12px;padding:0 14px;font:inherit;font-size:16px}
+.fld input:focus{border-color:var(--ink);outline:none}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts label{position:relative}
+.opts input{position:absolute;opacity:0;width:1px;height:1px}
+.opts span{display:inline-flex;align-items:center;min-height:42px;padding:0 14px;border:1.5px solid #D9D8D0;border-radius:999px;font-size:15px;cursor:pointer;background:#fff}
+.opts input:checked+span{background:var(--ink);border-color:var(--ink);color:#fff}
+.opts input:focus-visible+span{outline:3px solid #2F6BFF;outline-offset:2px}
+.ferr{color:#B42318;font-size:14px;margin:-4px 0 14px;min-height:0}
+.fsend{width:100%;justify-content:center;background:var(--yellow);border-color:var(--yellow);color:var(--ink);cursor:pointer;font:inherit;font-weight:700}
+.reveal{text-align:center}
+.reveal .num{font-family:'Space Grotesk',sans-serif;font-size:34px;font-weight:700;margin:14px 0 20px;letter-spacing:-.01em}
+.reveal .btn{justify-content:center}
+
 /* how */
 .how{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .how-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px;counter-reset:s}
@@ -397,5 +421,84 @@ footer{padding:56px 0 40px}
     <span>© 2026 Prep Box · Recebimento, armazenagem, preparação e envio para e-commerce</span>
   </div>
 </footer>
+
+<div class="modal" id="lead" role="dialog" aria-modal="true" aria-labelledby="lead-t" hidden>
+  <div class="mbox">
+    <button class="mclose" type="button" aria-label="Fechar">×</button>
+    <form id="lead-form" novalidate>
+      <h2 id="lead-t">Fale com a Prep Box</h2>
+      <p class="sub">Responda algumas perguntas rápidas e veja nosso WhatsApp.</p>
+      <div class="fld"><label for="f-nome">Seu nome</label><input id="f-nome" name="nome" type="text" autocomplete="name" required></div>
+      <div class="fld"><label for="f-tel">Seu WhatsApp</label><input id="f-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="(11) 99999-9999" required></div>
+      <fieldset class="fld"><legend>Onde você vende?</legend><div class="opts">
+        <label><input type="checkbox" name="mk" value="Mercado Livre"><span>Mercado Livre</span></label>
+        <label><input type="checkbox" name="mk" value="Amazon"><span>Amazon</span></label>
+        <label><input type="checkbox" name="mk" value="Shopee"><span>Shopee</span></label>
+        <label><input type="checkbox" name="mk" value="Outros"><span>Outros</span></label>
+        <label><input type="checkbox" name="mk" value="Ainda não vendo"><span>Ainda não vendo</span></label>
+      </div></fieldset>
+      <fieldset class="fld"><legend>Quantas vendas por mês?</legend><div class="opts">
+        <label><input type="radio" name="vendas" value="Até 100"><span>Até 100</span></label>
+        <label><input type="radio" name="vendas" value="100 a 500"><span>100 a 500</span></label>
+        <label><input type="radio" name="vendas" value="500 a 1.000"><span>500 a 1.000</span></label>
+        <label><input type="radio" name="vendas" value="Mais de 1.000"><span>Mais de 1.000</span></label>
+      </div></fieldset>
+      <fieldset class="fld"><legend>Quanto você fatura por mês?</legend><div class="opts">
+        <label><input type="radio" name="fat" value="Até R$ 10 mil"><span>Até R$ 10 mil</span></label>
+        <label><input type="radio" name="fat" value="R$ 10 a 50 mil"><span>R$ 10 a 50 mil</span></label>
+        <label><input type="radio" name="fat" value="R$ 50 a 100 mil"><span>R$ 50 a 100 mil</span></label>
+        <label><input type="radio" name="fat" value="Mais de R$ 100 mil"><span>Mais de R$ 100 mil</span></label>
+      </div></fieldset>
+      <fieldset class="fld"><legend>Você já usa o Full ou algum prep center?</legend><div class="opts">
+        <label><input type="radio" name="usa" value="Uso o Full"><span>Uso o Full</span></label>
+        <label><input type="radio" name="usa" value="Uso outro prep center"><span>Uso outro prep center</span></label>
+        <label><input type="radio" name="usa" value="Uso os dois"><span>Os dois</span></label>
+        <label><input type="radio" name="usa" value="Não uso nenhum"><span>Nenhum</span></label>
+      </div></fieldset>
+      <fieldset class="fld"><legend>Você sabe o que é um prep center?</legend><div class="opts">
+        <label><input type="radio" name="sabe" value="Sim"><span>Sim</span></label>
+        <label><input type="radio" name="sabe" value="Mais ou menos"><span>Mais ou menos</span></label>
+        <label><input type="radio" name="sabe" value="Não"><span>Não</span></label>
+      </div></fieldset>
+      <p class="ferr" id="lead-err" role="alert"></p>
+      <button class="btn fsend" type="submit">Ver o WhatsApp</button>
+    </form>
+    <div class="reveal" id="lead-ok" hidden>
+      <h2>Pronto, %%NOME%%!</h2>
+      <p class="sub">Chama a gente no WhatsApp:</p>
+      <div class="num" id="lead-num"></div>
+      <a class="btn btn-primary" id="lead-wa" href="#" rel="noopener">Abrir conversa no WhatsApp</a>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var PHONE = ''; // só números com DDI, ex.: 5511999999999
+  var PHONE_SHOW = ''; // como aparece na tela, ex.: (11) 99999-9999
+  var m=document.getElementById('lead'), f=document.getElementById('lead-form'), ok=document.getElementById('lead-ok'), err=document.getElementById('lead-err'), last=null;
+  function open(e){ if(e) e.preventDefault(); last=document.activeElement; m.hidden=false; m.classList.add('open'); document.body.style.overflow='hidden'; setTimeout(function(){document.getElementById('f-nome').focus();},30); }
+  function close(){ m.classList.remove('open'); m.hidden=true; document.body.style.overflow=''; if(last) last.focus(); }
+  document.querySelectorAll('a.wa').forEach(function(a){ a.setAttribute('href','#contato'); a.addEventListener('click',open); });
+  m.querySelector('.mclose').addEventListener('click',close);
+  m.addEventListener('click',function(e){ if(e.target===m) close(); });
+  m.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); });
+  function val(n){ var x=f.querySelector('input[name="'+n+'"]:checked'); return x?x.value:''; }
+  f.addEventListener('submit',function(e){
+    e.preventDefault();
+    var nome=f.nome.value.trim(), tel=f.tel.value.trim();
+    var mk=[].map.call(f.querySelectorAll('input[name=mk]:checked'),function(x){return x.value;});
+    var d={vendas:val('vendas'),fat:val('fat'),usa:val('usa'),sabe:val('sabe')};
+    if(!nome||tel.replace(/\D/g,'').length<10||!mk.length||!d.vendas||!d.fat||!d.usa||!d.sabe){ err.textContent='Preencha todos os campos pra ver o WhatsApp.'; return; }
+    err.textContent='';
+    var msg='Olá! Vim pelo site da Prep Box.\n\nNome: '+nome+'\nWhatsApp: '+tel+'\nOnde vendo: '+mk.join(', ')+'\nVendas por mês: '+d.vendas+'\nFaturamento: '+d.fat+'\nFull / prep center: '+d.usa+'\nSei o que é prep center: '+d.sabe;
+    ok.querySelector('h2').textContent='Pronto, '+nome.split(' ')[0]+'!';
+    document.getElementById('lead-num').textContent = PHONE_SHOW || 'Número em breve';
+    var wa=document.getElementById('lead-wa');
+    wa.href='https://wa.me/'+PHONE+'?text='+encodeURIComponent(msg);
+    f.hidden=true; ok.hidden=false; wa.focus();
+    try{ if(window.fbq) fbq('track','Lead'); }catch(_){}
+  });
+})();
+</script>
 </body>
 </html>
