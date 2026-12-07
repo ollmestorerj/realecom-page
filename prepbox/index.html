@@ -473,8 +473,8 @@ footer{padding:56px 0 40px}
 </div>
 <script>
 (function(){
-  var PHONE = ''; // só números com DDI, ex.: 5511999999999
-  var PHONE_SHOW = ''; // como aparece na tela, ex.: (11) 99999-9999
+  var PHONE = '5521999089193'; // só números com DDI, ex.: 5511999999999
+  var PHONE_SHOW = '(21) 99908-9193'; // como aparece na tela, ex.: (11) 99999-9999
   var m=document.getElementById('lead'), f=document.getElementById('lead-form'), ok=document.getElementById('lead-ok'), err=document.getElementById('lead-err'), last=null;
   function open(e){ if(e) e.preventDefault(); last=document.activeElement; m.hidden=false; m.classList.add('open'); document.body.style.overflow='hidden'; setTimeout(function(){document.getElementById('f-nome').focus();},30); }
   function close(){ m.classList.remove('open'); m.hidden=true; document.body.style.overflow=''; if(last) last.focus(); }
